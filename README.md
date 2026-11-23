@@ -15,8 +15,6 @@ Every repo here is an **architecture case study**, not a demo:
 - **Cost on the table** — each repo estimates the monthly cost of every process and tool across three scenarios: *Demo*, *SME* and *Enterprise*.
 - **Runs, not slides** — green CI, reproducible in minutes, results linked from the README.
 
-AI-assisted build; architecture, decisions and review are mine.
-
 ---
 
 ## Portfolio
