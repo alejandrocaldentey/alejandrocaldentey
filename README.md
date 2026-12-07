@@ -21,8 +21,8 @@ Every repo here is an **architecture case study**, not a demo:
 
 | Pattern | Repo | Stack | Status |
 |---|---|---|---|
-| Lakehouse on Microsoft Fabric | `fabric-lakehouse-food-prices` | Fabric · OneLake · PySpark · Direct Lake · fabric-cicd · GitHub Actions | 🚧 In progress |
-| Open-source modern data stack | `oss-data-stack-energy-weather` | dlt · DuckDB · dbt · Dagster | 🗓️ Planned |
+| Lakehouse on Microsoft Fabric | [fabric-lakehouse-food-prices](https://github.com/alejandrocaldentey/fabric-lakehouse-food-prices) + [dashboard](https://github.com/alejandrocaldentey/fabric-lakehouse-food-prices-dashboard) ([live](https://food-price-transmission-dashboard.vercel.app)) | Fabric · OneLake · PySpark · Direct Lake · fabric-cicd · Next.js · GitHub Actions | 🚧 In progress |
+| Is the engine a commodity on Iceberg? | [dbt-iceberg-multi-engine](https://github.com/alejandrocaldentey/dbt-iceberg-multi-engine) | dbt · Apache Iceberg · Amazon S3 Tables · Athena · DuckDB · CloudFormation | 🚧 In progress |
 | Data governance as code | `data-governance-as-code` | Data contracts (ODCS) · OpenLineage · OpenMetadata | 🗓️ Planned |
 | AI-ready semantic layer | `semantic-layer-ai-agent` | Semantic layer · MCP · LLM evals | 🗓️ Planned |
 | Lakehouse on Databricks | [clinical-lakehouse-databricks](https://github.com/alejandrocaldentey/clinical-lakehouse-databricks) | Databricks · Delta Lake · PySpark · Auto Loader · SCD2 | ✅ Published |
