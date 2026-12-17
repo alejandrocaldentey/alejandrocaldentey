@@ -6,27 +6,38 @@ Industrial engineer by training, data engineer by practice, business strategist 
 
 ---
 
-## How I build
-
-Every repo here is an **architecture case study**, not a demo:
-
-- **Live data, not snapshots** — pipelines ingest from public APIs (Eurostat, World Bank, Energy-Charts, Open-Meteo). Repos only hold small test fixtures, synthetic or openly licensed, so CI runs offline.
-- **Decisions on record** — every significant choice has an [ADR](https://adr.github.io/): options considered, the one chosen, why, and when I would revisit it.
-- **Cost on the table** — each repo estimates the monthly cost of every process and tool across three scenarios: *Demo*, *SME* and *Enterprise*.
-- **Runs, not slides** — green CI, reproducible in minutes, results linked from the README.
-
----
-
 ## Portfolio
 
-| Pattern | Repo | Stack | Status |
-|---|---|---|---|
-| Lakehouse on Microsoft Fabric | [fabric-lakehouse-food-prices](https://github.com/alejandrocaldentey/fabric-lakehouse-food-prices) + [dashboard](https://github.com/alejandrocaldentey/fabric-lakehouse-food-prices-dashboard) ([live](https://food-price-transmission-dashboard.vercel.app)) | Fabric · OneLake · PySpark · Direct Lake · fabric-cicd · Next.js · GitHub Actions | 🚧 In progress |
-| Is the engine a commodity on Iceberg? | [dbt-iceberg-multi-engine](https://github.com/alejandrocaldentey/dbt-iceberg-multi-engine) | dbt · Apache Iceberg · Amazon S3 Tables · Athena · DuckDB · CloudFormation | 🚧 In progress |
-| Data governance as code | `data-governance-as-code` | Data contracts (ODCS) · OpenLineage · OpenMetadata | 🗓️ Planned |
-| AI-ready semantic layer | `semantic-layer-ai-agent` | Semantic layer · MCP · LLM evals | 🗓️ Planned |
-| Lakehouse on Databricks | [clinical-lakehouse-databricks](https://github.com/alejandrocaldentey/clinical-lakehouse-databricks) | Databricks · Delta Lake · PySpark · Auto Loader · SCD2 | ✅ Published |
-| Analytics engineering on Snowflake | [insurer-grade-clinical-analytics-dbt-snowflake](https://github.com/alejandrocaldentey/insurer-grade-clinical-analytics-dbt-snowflake) | dbt · Snowflake | ✅ Published |
+Each repository answers one architecture question, with the decisions written down and tests that run.
+
+| The question | What it shows | Repository |
+|---|---|---|
+| **How long does a farm price shock take to reach the shelf?** | One metric catalogue that feeds SQL, Power BI, forecasts and alerts. [Live demo](https://food-price-transmission-dashboard.vercel.app) | [Food prices on Microsoft Fabric](https://github.com/alejandrocaldentey/fabric-lakehouse-food-prices) + [dashboard](https://github.com/alejandrocaldentey/fabric-lakehouse-food-prices-dashboard) |
+| **If tables are open, does the engine still matter?** | The same dbt project on two engines, compared row by row every day, with the cost of each | [dbt + Iceberg on AWS](https://github.com/alejandrocaldentey/dbt-iceberg-multi-engine) |
+| **What if the number in the report is a contract?** | A definition written once, tested on every change, that money depends on | [Clinical analytics, dbt + Snowflake](https://github.com/alejandrocaldentey/insurer-grade-clinical-analytics-dbt-snowflake) |
+| **How do you process machine data exactly once?** | Streaming, patient history and one recommended action per department, checked in CI | [Clinical lakehouse on Databricks](https://github.com/alejandrocaldentey/clinical-lakehouse-databricks) |
+
+## Is the data ready for an AI agent?
+
+That is the question I add to every case. An agent is only as reliable as the architecture under it, so I
+check the same five layers and say openly what is missing.
+
+| Layer | Fabric | Iceberg | Snowflake | Databricks |
+|---|:---:|:---:|:---:|:---:|
+| **1. Tested data**: can I trust the input? | ✅ | ✅ | ✅ | ✅ |
+| **2. Certified metrics**: one definition per number | ✅ | 🟡 | ✅ | 🟡 |
+| **3. Tools**: what may the agent touch? | 🟡 | ⚪ | ⚪ | ⚪ |
+| **4. Measured**: how often is it right, and does it say "I don't know"? | ⚪ | ⚪ | ⚪ | ⚪ |
+| **5. A person decides**: who approves? | ✅ | 🟡 | 🟡 | ✅ |
+
+✅ works · 🟡 in part · ⚪ designed only. Layers 3 and 4 are what I am building now, starting with Fabric.
+
+## How I build
+
+- **Decisions on record.** Every case says what I chose, what I rejected and why.
+- **Runs, not slides.** Tests run on every change, and you can repeat them without asking me for access.
+- **Open data only.** Live public APIs, or synthetic data generated in the repository.
+- **Cost on the table.** The Fabric and Iceberg cases publish what they cost, and what is not verified yet.
 
 ---
 
