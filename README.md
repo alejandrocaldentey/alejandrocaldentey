@@ -16,6 +16,7 @@ Each repository answers one architecture question, with the decisions written do
 | **If tables are open, does the engine still matter?** | The same dbt project on two engines, compared row by row every day, with the cost of each | [dbt + Iceberg on AWS](https://github.com/alejandrocaldentey/dbt-iceberg-multi-engine) |
 | **What if the number in the report is a contract?** | A definition written once, tested on every change, that money depends on | [Clinical analytics, dbt + Snowflake](https://github.com/alejandrocaldentey/insurer-grade-clinical-analytics-dbt-snowflake) |
 | **How do you process machine data exactly once?** | Streaming, patient history and one recommended action per department, checked in CI | [Clinical lakehouse on Databricks](https://github.com/alejandrocaldentey/clinical-lakehouse-databricks) |
+| **What does an AI agent need to remember, and who checks it?** | The data architecture behind my own agents: memory, instructions and decisions in Postgres, with a teacher agent as the worked example | [Data architecture for AI agents](https://github.com/alejandrocaldentey/ai-agents-data-architecture) |
 
 ## Is the data ready for an AI agent?
 
